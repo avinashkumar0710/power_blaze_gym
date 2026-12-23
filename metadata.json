@@ -1,0 +1,6 @@
+{
+  "name": "Power Blaze Gym",
+  "description": "Power Blaze Gym on the second floor of AR Tower at A Chowk in Shikshak Colony, Sunder Nagar. Machines, free weights, trainers on the floor, and a clean air-conditioned training space.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

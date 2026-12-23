@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #eaf0f8;
+    color: #020617;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    background-color: #eaf0f8;
+    color: #020617;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes blaze-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.blaze-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: blaze-marquee-scroll 34s linear infinite;
+}
+
+.blaze-marquee:hover .blaze-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes blaze-logo-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.86);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes blaze-line-draw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes blaze-tagline-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blaze-ambient-glow {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.82);
+  }
+  60% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
+
+@keyframes blaze-sheen-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-140%) skewX(-12deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(460%) skewX(-12deg);
+  }
+}
+
+.blaze-intro-logo {
+  animation: blaze-logo-entrance 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.blaze-intro-sheen {
+  animation: blaze-sheen-sweep 820ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+.blaze-intro-line {
+  animation: blaze-line-draw 560ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+.blaze-intro-tagline {
+  animation: blaze-tagline-rise 460ms ease-out 520ms both;
+}
+
+.blaze-intro-glow {
+  animation: blaze-ambient-glow 1100ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .blaze-marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
